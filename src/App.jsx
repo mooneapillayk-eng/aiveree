@@ -383,217 +383,311 @@ function IdeaGenerator({onStart,onClose,mobile}){
   );
 }
 
-function Homepage({onStart,mobile}){
-  const C={canvas:"#f5f5f5",soft:"#fafafa",card:"#fff",strong:"#f0efed",ink:"#0c0a09",inkWarm:"#292524",body:"#4e4e4e",muted:"#777169",mutedSoft:"#a8a29e",line:"#e7e5e4",lineStrong:"#d6d3d1"};
-  const A="#5b21b6", AB="#f4f0fb", ABL="#e7dcfa";
-  const F="'Inter',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif";
-  const secPad=mobile?"64px 20px":"96px 52px";
+// ─── AIVEREE IDENTITY (concept brand: DM Sans / Manrope · sage-green / cream) ──
+const AIV_HOME_CSS=`
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap');
+.aiv{--paper:#f7f5f0;--white:#fffefa;--ink:#26342d;--green:#263c32;--muted:#656e65;--line:#d5d9cf;--soft:#e7ebe2;--cream:#ebe7d9;background:var(--paper);color:var(--ink);font:16px/1.65 'DM Sans',Arial,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased;}
+.aiv *{box-sizing:border-box;}
+.aiv button,.aiv input,.aiv select{font:inherit;}
+.aiv a{color:inherit;text-decoration:none;}
+.aiv button{cursor:pointer;color:inherit;background:none;border:0;}
+.aiv :focus-visible{outline:3px solid #b08450;outline-offset:4px;}
+.aiv h1,.aiv h2,.aiv h3,.aiv p{margin-top:0;}
+.aiv em{font-family:Georgia,serif;font-style:italic;font-weight:400;color:#687962;}
+.aiv .wrap{max-width:1280px;margin:0 auto;}
+.aiv .eyebrow{font-size:12px;letter-spacing:1.6px;font-weight:600;margin:0 0 22px;text-transform:uppercase;}
+.aiv .small{font-size:13px;line-height:1.7;color:var(--muted);}
+.aiv .button{display:inline-flex;justify-content:center;align-items:center;min-height:50px;padding:12px 24px;border:1px solid var(--green);font-size:14px;font-weight:500;transition:background .2s,color .2s;}
+.aiv .button:hover{background:#526454;color:#fff;}
+.aiv .button.dark{background:var(--green);color:var(--white);}
+.aiv .button.cream{background:var(--cream);color:var(--green);border-color:var(--cream);}
+.aiv .button.full{width:100%;}
+.aiv .text-link{font-size:14px;border:0;border-bottom:1px solid currentColor;padding:0 0 4px;display:inline-block;}
+.aiv .text-link:hover{color:#7b694c;}
+.aiv .coming{display:inline-block;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:#7b694c;border:1px solid #cbb79a;border-radius:999px;padding:4px 11px;}
+/* header */
+.aiv header{height:88px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 5%;border-bottom:1px solid var(--line);background:#f7f5f0f2;position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);}
+.aiv .brand{display:flex;align-items:center;gap:12px;font:500 22px Manrope,sans-serif;letter-spacing:4px;}
+.aiv .brand svg{width:30px;height:34px;fill:none;stroke:currentColor;stroke-width:1.7;}
+.aiv .brand svg .star{fill:currentColor;stroke:none;}
+.aiv nav{display:flex;gap:26px;font-size:14px;}
+.aiv .menu-button{display:none;}
+/* hero */
+.aiv .hero{display:grid;grid-template-columns:1fr 1fr;min-height:600px;}
+.aiv .hero-copy{padding:70px 8% 54px;}
+.aiv .hero h1{font:400 clamp(44px,4.6vw,74px)/1.08 Manrope,sans-serif;letter-spacing:-2.6px;margin-bottom:24px;}
+.aiv .hero-description{font-size:18px;max-width:30em;color:#526052;line-height:1.7;}
+.aiv .hero-actions{display:flex;gap:22px;align-items:center;margin:30px 0;flex-wrap:wrap;}
+.aiv .hero-note{font-size:13px;color:var(--muted);margin-top:34px;}
+.aiv .engine-front{background:#eef0e7;border-left:1px solid var(--line);padding:46px 8% 40px;display:flex;flex-direction:column;justify-content:center;}
+.aiv .engine-front-top{display:flex;justify-content:space-between;font-size:11px;letter-spacing:1.4px;color:#6a7568;margin-bottom:22px;}
+.aiv .engine-front h2{font:400 clamp(28px,2.6vw,38px)/1.12 Manrope,sans-serif;letter-spacing:-1.2px;margin-bottom:8px;}
+.aiv .engine-front>p{color:var(--muted);margin-bottom:22px;font-size:15px;}
+.aiv .engine-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.aiv .engine-tile{text-align:left;border:1px solid #cdd4c6;background:#f7f8f3;padding:16px 16px 18px;transition:border-color .15s,background .15s;}
+.aiv .engine-tile:hover{border-color:var(--green);background:#fff;}
+.aiv .engine-tile strong{display:block;font:500 16px Manrope,sans-serif;letter-spacing:-.3px;margin-bottom:5px;}
+.aiv .engine-tile span{font-size:13px;color:var(--muted);line-height:1.5;}
+.aiv .engine-foot{margin-top:18px;}
+.aiv .engine-note{font-size:12px;color:var(--muted);margin-top:16px;}
+/* intro strip */
+.aiv .intro-strip{display:grid;grid-template-columns:repeat(3,1fr);padding:26px 5%;border-block:1px solid var(--line);}
+.aiv .intro-strip p{margin:0;padding:3px 8% 3px 0;border-right:1px solid var(--line);}
+.aiv .intro-strip p:last-child{border:0;}
+.aiv .intro-strip strong{font-size:15px;font-weight:500;display:block;}
+.aiv .intro-strip span{font-size:13px;color:var(--muted);display:block;margin-top:4px;}
+/* section */
+.aiv .section{padding:84px 5%;}
+.aiv .section h2{font:400 clamp(32px,3.2vw,50px)/1.16 Manrope,sans-serif;letter-spacing:-1.6px;margin-bottom:22px;}
+.aiv .section h3{font:500 23px/1.3 Manrope,sans-serif;letter-spacing:-.5px;margin-bottom:14px;}
+/* platform */
+.aiv .platform{background:var(--green);color:var(--paper);display:grid;grid-template-columns:1fr 1fr;gap:9%;align-items:center;}
+.aiv .platform .eyebrow{color:#b9c7b1;}
+.aiv .platform-copy>p:not(.eyebrow){color:#d0d9cc;}
+.aiv .workspace{background:var(--white);color:var(--ink);padding:24px 28px;box-shadow:0 25px 60px #10231744;}
+.aiv .ws-top{display:flex;justify-content:space-between;font-size:11px;letter-spacing:1px;color:#6a7568;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:20px;}
+.aiv .ws-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #e8eae2;font-size:14px;}
+.aiv .ws-icon{height:24px;width:24px;flex-shrink:0;border:1px solid #ccd4c4;display:grid;place-items:center;color:#6a7a61;font-size:12px;}
+.aiv .ws-item small{display:block;color:var(--muted);font-size:12px;margin-top:3px;}
+.aiv .ws-foot{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;margin-top:6px;}
+/* club + paths */
+.aiv .club-intro{display:grid;grid-template-columns:1.1fr 1fr;gap:10%;}
+.aiv .club-intro .intro-text{color:var(--muted);padding-top:8px;}
+.aiv .three-paths{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;padding-top:10px;}
+.aiv .three-paths article{border-top:1px solid #abb5a7;padding-top:22px;}
+.aiv .path-label{display:block;font-size:12px;letter-spacing:2px;color:#69785f;margin-bottom:18px;}
+.aiv .three-paths p{color:var(--muted);max-width:340px;}
+/* club life */
+.aiv .section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;margin-bottom:30px;flex-wrap:wrap;}
+.aiv .section-heading h2{margin-bottom:0;}
+.aiv .section-heading>p{color:var(--muted);}
+.aiv .club-life{display:grid;grid-template-columns:1.05fr 1fr;gap:6%;}
+.aiv .club-life-image{position:relative;min-height:440px;background:#e4e6dc;overflow:hidden;}
+.aiv .club-life-image img{width:100%;height:100%;position:absolute;object-fit:cover;object-position:30% center;}
+.aiv .club-life-image span{position:absolute;bottom:22px;left:22px;padding:9px 13px;background:var(--paper);font-size:12px;letter-spacing:1px;}
+.aiv .session-list article{padding:22px 0;border-top:1px solid var(--line);}
+.aiv .session-list article:first-child{padding-top:0;border:0;}
+.aiv .session-list p{color:var(--muted);margin-bottom:14px;}
+.aiv .footnote{margin-top:22px;color:var(--muted);font-size:13px;}
+/* clothing */
+.aiv .clothing{background:#e9ece5;}
+.aiv .looks-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:38px;}
+.aiv .look-image{width:100%;aspect-ratio:2/3;background:#d5d9d1;overflow:hidden;}
+.aiv .look-image img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}
+.aiv .look-card:hover .look-image img{transform:scale(1.04);}
+.aiv .look-top{font-size:12px;letter-spacing:1px;margin:16px 0 8px;color:#626e60;}
+.aiv .look-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;}
+.aiv .look-head h3{font-size:20px;margin-bottom:6px;}
+.aiv .look-head span{font-size:16px;white-space:nowrap;}
+/* membership */
+.aiv .membership-intro{max-width:690px;margin:0 auto 42px;text-align:center;}
+.aiv .membership-intro>p:not(.eyebrow){color:var(--muted);}
+.aiv .membership-grid{display:grid;grid-template-columns:1fr 1fr;max-width:1040px;margin:auto;gap:22px;}
+.aiv .member-card{padding:38px;border:1px solid #bcc7b6;}
+.aiv .member-card h3{font-size:28px;max-width:360px;}
+.aiv .member-card ul{list-style:none;padding:0;margin:24px 0 30px;}
+.aiv .member-card li{padding:12px 0 12px 24px;border-bottom:1px solid #d9ded2;position:relative;font-size:15px;}
+.aiv .member-card li:before{content:'✓';position:absolute;left:0;color:#607456;}
+.aiv .member-card.featured{background:var(--green);color:var(--paper);border-color:var(--green);}
+.aiv .member-card.featured>p:not(.eyebrow){color:#c8d2c1;}
+.aiv .member-card.featured li{border-color:#51624e;}
+.aiv .member-card.featured li:before{color:#b9c6ac;}
+.aiv .membership-note{max-width:950px;margin:24px auto 0;text-align:center;font-size:13px;color:var(--muted);}
+/* faq + closing + footer */
+.aiv .faq{display:grid;grid-template-columns:.85fr 1.15fr;gap:9%;border-top:1px solid var(--line);}
+.aiv .faq details{padding:20px 0;border-bottom:1px solid var(--line);}
+.aiv .faq summary{cursor:pointer;font-size:16px;font-weight:500;list-style:none;position:relative;padding-right:28px;}
+.aiv .faq summary::-webkit-details-marker{display:none;}
+.aiv .faq summary:after{content:'+';position:absolute;right:0;}
+.aiv .faq details[open] summary:after{content:'\\2212';}
+.aiv .faq details p{color:var(--muted);font-size:15px;margin:16px 0 0;}
+.aiv .closing{text-align:center;padding:78px 5%;background:#dce3d4;}
+.aiv .closing h2{font:400 clamp(42px,5vw,72px)/1.05 Manrope,sans-serif;letter-spacing:-2px;margin:0 0 30px;}
+.aiv footer{background:#21352c;color:#d9e0d2;padding:48px 5% 24px;display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+.aiv .footer-brand{font:500 23px Manrope,sans-serif;letter-spacing:4px;}
+.aiv footer p{font-size:14px;color:#afbfaa;margin-top:14px;}
+.aiv .footer-links{display:flex;justify-content:flex-end;gap:24px;font-size:14px;flex-wrap:wrap;}
+.aiv .footer-base{grid-column:1/-1;display:flex;justify-content:space-between;gap:24px;border-top:1px solid #52614e;padding-top:20px;margin-top:18px;font-size:12px;color:#aabd9f;flex-wrap:wrap;}
+@media(prefers-reduced-motion:reduce){.aiv *{transition:none!important;}}
+@media(max-width:1100px){.aiv nav{gap:16px;} .aiv .hero-actions{gap:16px;}}
+@media(max-width:860px){
+  .aiv .menu-button{display:block;font-size:14px;padding:10px;}
+  .aiv nav{display:none;position:absolute;top:88px;left:0;right:0;background:var(--paper);padding:22px 6%;box-shadow:0 12px 15px #263c3215;flex-direction:column;font-size:16px;}
+  .aiv nav.open{display:flex;}
+  .aiv .hero,.aiv .platform,.aiv .club-intro,.aiv .three-paths,.aiv .club-life,.aiv .membership-grid,.aiv .faq,.aiv footer{grid-template-columns:1fr;}
+  .aiv .engine-grid,.aiv .intro-strip,.aiv .looks-grid{grid-template-columns:1fr 1fr;}
+  .aiv .hero-copy{padding:44px 6% 30px;} .aiv .engine-front{padding:34px 6% 34px;border-left:0;border-top:1px solid var(--line);}
+  .aiv .section{padding:56px 6%;} .aiv .intro-strip p{border:0;padding-bottom:12px;}
+  .aiv .three-paths p{max-width:none;} .aiv .footer-links{justify-content:flex-start;} .aiv .club-intro{gap:0;}
+}
+@media(max-width:520px){.aiv .engine-grid,.aiv .intro-strip,.aiv .looks-grid{grid-template-columns:1fr;}}
+`;
 
-  const [idea,setIdea]=useState("");
+const AIV_LOGO=(<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 34 20 5 35 34"/><path className="star" d="m20 17 3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></svg>);
+
+function Homepage({onStart,mobile}){
+  const[idea,setIdea]=useState("");
   const composerRef=useRef(null);
-  const [ideaGen,setIdeaGen]=useState(false);
-  const go=()=>onStart(null,idea.trim()||undefined);
+  const[ideaGen,setIdeaGen]=useState(false);
+  const[menuOpen,setMenuOpen]=useState(false);
   if(ideaGen)return <IdeaGenerator onStart={onStart} onClose={()=>setIdeaGen(false)} mobile={mobile}/>;
 
-  const grow=e=>{e.target.style.height="auto";e.target.style.height=Math.max(52,e.target.scrollHeight)+"px";};
-  const chipFill={"Start a business":"I want to start a business.","Change careers":"I want to change careers.","Sort my finances":"I want to sort out my finances."};
+  const start=()=>onStart(null);
+  const nav=(id,e)=>{e.preventDefault();setMenuOpen(false);document.getElementById(id)?.scrollIntoView({behavior:"smooth"});};
+  const ENGINES=[
+    {k:"idea",t:"Develop an idea",d:"Shape the offer. Find a first test.",intent:"I want to develop an idea."},
+    {k:"direction",t:"Find a direction",d:"Explore your options. Make a plan.",intent:"I want to find a new direction."},
+    {k:"create",t:"Create something",d:"Build an outline. Begin a first draft.",intent:"I want to create something."},
+    {k:"organise",t:"Get organised",d:"Break down the work. Choose a priority.",intent:"I want to get organised on a project."},
+  ];
 
   return(
-    <div className="hp">
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Martian+Mono:wght@300;400;500&display=swap');
-        .hp{background:#f4f3f1;color:#16141c;min-height:100vh;font-family:'Instrument Sans',ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;}
-        .hp *{box-sizing:border-box;}
-        .hp .wrap{max-width:1280px;margin:0 auto;padding:0 56px;}
-        .hp button{font-family:inherit;cursor:pointer;}
-        .hp textarea::placeholder{color:#9a94a6;}
-        .hp :focus-visible{outline:2px solid #7c3aed;outline-offset:2px;}
-        @keyframes hpbreathe{0%,100%{transform:scale(1);opacity:.92}50%{transform:scale(1.06);opacity:1}}
-        @media (prefers-reduced-motion:reduce){.hp *{animation:none!important}}
-        @media (max-width:900px){
-          .hp .wrap{padding-left:20px;padding-right:20px;}
-          .hp .r-navlinks{display:none!important;}
-          .hp .r-hero,.hp .r-band,.hp .r-seven,.hp .r-two,.hp .r-quotes{grid-template-columns:1fr!important;gap:34px!important;}
-          .hp .r-aside{border-left:none!important;padding-left:0!important;border-top:1px solid #e2dfdb;padding-top:26px;}
-          .hp .r-close{flex-direction:column;align-items:flex-start!important;gap:26px!important;}
-          .hp .r-cta{text-align:left!important;}
-          .hp .r-h1{font-size:46px!important;}
-          .hp .r-h2big{font-size:34px!important;}
-          .hp .r-h2{font-size:30px!important;}
-        }
-      `}</style>
+    <div className="aiv">
+      <style>{AIV_HOME_CSS}</style>
 
-      {/* a. Nav */}
-      <div className="wrap r-nav" style={{display:"flex",alignItems:"center",justifyContent:"space-between",paddingTop:22,paddingBottom:22}}>
-        <div style={{display:"flex",alignItems:"center",gap:11}}>
-          <span style={{width:22,height:22,borderRadius:"50%",background:"radial-gradient(circle at 32% 28%,#c4b5fd,#5b21b6 62%,#2e0f6b)",display:"block"}}/>
-          <span style={{font:"600 17px/1 'Sora',sans-serif",letterSpacing:"-.02em"}}>Aiveree</span>
-        </div>
-        <div className="r-navlinks" style={{display:"flex",alignItems:"center",gap:30,font:"400 14px/1 'Instrument Sans',sans-serif"}}>
-          <span style={{color:"#3d3849"}}>How it works</span>
-          <span style={{color:"#3d3849"}}>What she remembers</span>
-          <span style={{color:"#3d3849"}}>Pricing</span>
-          <button onClick={()=>onStart(null)} style={{color:"#3d3849",background:"none",border:"none",font:"400 14px/1 'Instrument Sans',sans-serif",padding:0}}>Sign in</button>
-          <button onClick={()=>onStart(null)} style={{background:"#16141c",color:"#fff",borderRadius:999,padding:"11px 20px",font:"500 14px/1 'Instrument Sans',sans-serif",border:"none"}}>Start free</button>
-        </div>
-      </div>
+      {/* nav */}
+      <header>
+        <a className="brand" href="#" onClick={e=>{e.preventDefault();window.scrollTo({top:0,behavior:"smooth"});}}>{AIV_LOGO}<span>AIVEREE</span></a>
+        <nav className={menuOpen?"open":""}>
+          <a href="#engines" onClick={e=>nav("engines",e)}>Explore the engines</a>
+          <a href="#platform" onClick={e=>nav("platform",e)}>How it helps</a>
+          <a href="#club" onClick={e=>nav("club",e)}>The club</a>
+          <a href="#membership" onClick={e=>nav("membership",e)}>Membership</a>
+          <button onClick={start} style={{textAlign:"left"}}>Sign in</button>
+        </nav>
+        <button className="button dark" style={{minHeight:44,padding:"10px 18px"}} onClick={start}>Start with AIVEREE</button>
+        <button className="menu-button" aria-expanded={menuOpen} onClick={()=>setMenuOpen(o=>!o)}>Menu</button>
+      </header>
 
-      {/* b. Hero */}
-      <div className="wrap" style={{paddingTop:64,paddingBottom:76}}>
-        <div className="r-hero" style={{display:"grid",gridTemplateColumns:"1.12fr .88fr",gap:56,alignItems:"end"}}>
-          <div>
-            <div style={{font:"400 11px/1 'Martian Mono',monospace",letterSpacing:".12em",textTransform:"uppercase",color:"#6f6880",marginBottom:26}}>Your AI chief of staff</div>
-            <h1 className="r-h1" style={{font:"600 78px/.96 'Sora',sans-serif",letterSpacing:"-.045em",margin:"0 0 22px"}}>Build your dream.</h1>
-            <p style={{font:"400 19px/1.55 'Instrument Sans',sans-serif",color:"#403a4e",maxWidth:"30em",margin:"0 0 34px"}}>Tell Aiveree what you want. She turns it into a plan, puts her team to work on the parts you'd never get round to, and won't let it quietly slip. It takes work. You won't be doing it alone.</p>
-            <div style={{background:"#fff",border:"1px solid #e2dfdb",borderRadius:18,padding:"20px 20px 14px",boxShadow:"0 2px 3px rgba(20,16,32,.03),0 22px 44px rgba(20,16,32,.07)",maxWidth:620}}>
-              <textarea ref={composerRef} value={idea} onChange={e=>{setIdea(e.target.value);grow(e);}} onKeyDown={e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();go();}}} rows={1} placeholder="Tell me what you're thinking about…" style={{width:"100%",border:"none",outline:"none",resize:"none",background:"transparent",font:"400 17px/1.5 'Instrument Sans',sans-serif",color:"#16141c",minHeight:52,padding:0,display:"block"}}/>
-              <div style={{display:"flex",alignItems:"center",gap:9,marginTop:10}}>
-                <button style={{border:"1px solid #e7e4e0",borderRadius:999,padding:"8px 14px",font:"400 13px/1 'Instrument Sans',sans-serif",color:"#5c5668",background:"none"}}>Add a file</button>
-                <button style={{border:"1px solid #e7e4e0",borderRadius:999,padding:"8px 14px",font:"400 13px/1 'Instrument Sans',sans-serif",color:"#5c5668",background:"none"}}>Speak instead</button>
-                <span style={{flex:1}}/>
-                <button onClick={go} aria-label="Send" style={{width:42,height:42,borderRadius:999,background:"#5b21b6",color:"#fff",display:"flex",alignItems:"center",justifyContent:"center",font:"500 18px/1 'Sora',sans-serif",border:"none"}}>→</button>
-              </div>
-            </div>
-            <div style={{display:"flex",gap:8,marginTop:14,flexWrap:"wrap"}}>
-              {Object.keys(chipFill).map(c=>(
-                <button key={c} onClick={()=>{setIdea(chipFill[c]);composerRef.current?.focus();}} style={{border:"1px solid #ddd9d4",borderRadius:999,padding:"9px 15px",font:"400 13.5px/1 'Instrument Sans',sans-serif",color:"#403a4e",background:"none"}}>{c}</button>
-              ))}
-              <button onClick={()=>setIdeaGen(true)} style={{border:"1px solid #ddd9d4",borderRadius:999,padding:"9px 15px",font:"400 13.5px/1 'Instrument Sans',sans-serif",color:"#403a4e",background:"none"}}>I don't know yet</button>
-            </div>
-            <div style={{font:"400 12.5px/1 'Instrument Sans',sans-serif",color:"#8b8496",marginTop:20}}>Free to start · No card · Web, voice and WhatsApp</div>
+      {/* hero */}
+      <section className="hero" id="engines">
+        <div className="hero-copy">
+          <p className="eyebrow">Your ideas. Your goals. Your next step.</p>
+          <h1>Turn what’s next<br/>into something <em>real.</em></h1>
+          <p className="hero-description">Develop an idea, plan a career move, create something, or get organised — and leave with a first step you can actually use.</p>
+          <div className="hero-actions">
+            <button className="button dark" onClick={start}>Start with AIVEREE</button>
+            <a className="text-link" href="#platform" onClick={e=>nav("platform",e)}>See what you can do</a>
           </div>
-
-          <div className="r-aside" style={{borderLeft:"1px solid #e2dfdb",paddingLeft:40}}>
-            <div style={{display:"flex",alignItems:"baseline",gap:10,marginBottom:22}}>
-              <span style={{font:"400 11px/1 'Martian Mono',monospace",letterSpacing:".12em",textTransform:"uppercase",color:"#6f6880"}}>What landed this week</span>
-              <span style={{flex:1}}/>
-              <span style={{font:"400 10.5px/1 'Martian Mono',monospace",color:"#9a94a6"}}>4 FILES</span>
-            </div>
-            <div>
-              {[["TUE","Margin scan · 18 products","Every one clears £6+ net. Three flagged as traps.",false],["THU","The £400 first-buy plan","Two strong lines, break-even at 31 units, £43 held back.",false],["THU","Supplier email, in your voice","Ready to send. She'll nudge you if you don't.",false],["SUN","VAT, in plain English","One page. You don't need to register yet — and here's when you will.",true]].map((r,i)=>(
-                <div key={i} style={{padding:"15px 0",borderTop:"1px solid #e0ddd8",borderBottom:r[3]?"1px solid #e0ddd8":"none",display:"flex",gap:14,alignItems:"baseline"}}>
-                  <span style={{font:"400 10px/1.5 'Martian Mono',monospace",color:"#9a94a6",flex:"none",width:34}}>{r[0]}</span>
-                  <div><div style={{font:"500 15.5px/1.35 'Sora',sans-serif",letterSpacing:"-.01em"}}>{r[1]}</div><div style={{font:"400 13px/1.5 'Instrument Sans',sans-serif",color:"#5c5668",marginTop:4}}>{r[2]}</div></div>
-                </div>
-              ))}
-            </div>
-            <div style={{marginTop:20,font:"400 13.5px/1.55 'Instrument Sans',sans-serif",color:"#403a4e"}}>Real documents, not summaries. <button onClick={()=>onStart(null)} style={{background:"none",border:"none",padding:0,font:"inherit",color:"inherit",borderBottom:"1px solid rgba(91,33,182,.35)"}}>Open one →</button></div>
-          </div>
+          <p className="hero-note">Practical support first. A community alongside you.</p>
         </div>
-      </div>
-
-      {/* c. Dark band */}
-      <div style={{background:"#16141c",color:"#fff"}}>
-        <div className="wrap" style={{paddingTop:72,paddingBottom:72}}>
-          <div className="r-band" style={{display:"grid",gridTemplateColumns:".92fr 1.08fr",gap:56,alignItems:"start"}}>
-            <div>
-              <div style={{font:"400 11px/1 'Martian Mono',monospace",letterSpacing:".12em",textTransform:"uppercase",color:"#a99df0",marginBottom:22}}>Not a chat window</div>
-              <h2 className="r-h2" style={{font:"600 46px/1.04 'Sora',sans-serif",letterSpacing:"-.035em",margin:"0 0 18px",maxWidth:"16em"}}>You bring the goal. Her team does the work.</h2>
-              <p style={{font:"400 17px/1.6 'Instrument Sans',sans-serif",color:"rgba(255,255,255,.62)",maxWidth:"34em",margin:"0 0 26px"}}>Aiveree briefs specialists on what you're building. They research, draft and model while you're at work, and she comes back with something you can open — not a summary of what she could do.</p>
-              <div style={{background:"#1e1a29",border:"1px solid rgba(255,255,255,.08)",borderRadius:16,padding:20,maxWidth:420}}>
-                <div style={{display:"flex",alignItems:"center",gap:9,paddingBottom:14,borderBottom:"1px solid rgba(255,255,255,.08)",marginBottom:4}}>
-                  <span style={{width:18,height:18,borderRadius:"50%",background:"radial-gradient(circle at 32% 28%,#ddd6fe,#7c3aed 60%,#3b1180)",animation:"hpbreathe 5s ease-in-out infinite",display:"block"}}/>
-                  <span style={{font:"500 12.5px/1 'Sora',sans-serif"}}>Aiveree's team</span>
-                  <span style={{marginLeft:"auto",font:"400 10px/1 'Martian Mono',monospace",color:"#f0a03c"}}>WORKING</span>
-                </div>
-                <div style={{padding:"13px 0",borderBottom:"1px solid rgba(255,255,255,.06)"}}><div style={{font:"400 13.5px/1.35 'Instrument Sans',sans-serif"}}>Product margin scan</div><div style={{font:"400 10px/1 'Martian Mono',monospace",color:"#6ee7a8",marginTop:6}}>DONE · 18 FOUND</div></div>
-                <div style={{padding:"13px 0",borderBottom:"1px solid rgba(255,255,255,.06)"}}><div style={{font:"400 13.5px/1.35 'Instrument Sans',sans-serif"}}>First-buy plan, £400 budget</div><div style={{font:"400 10px/1 'Martian Mono',monospace",color:"#6ee7a8",marginTop:6}}>DONE · 4 PAGES</div></div>
-                <div style={{padding:"13px 0"}}><div style={{font:"400 13.5px/1.35 'Instrument Sans',sans-serif"}}>VAT &amp; sole trader setup</div><div style={{font:"400 10px/1 'Martian Mono',monospace",color:"#f0a03c",marginTop:6}}>IN MOTION · 68%<span style={{display:"inline-block",width:54,height:3,background:"rgba(255,255,255,.12)",marginLeft:8,verticalAlign:"middle",borderRadius:2}}><span style={{display:"block",width:"68%",height:"100%",background:"#f0a03c",borderRadius:2}}/></span></div></div>
-              </div>
-            </div>
-            <div>
-              <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:20}}>
-                <span style={{width:9,height:9,borderRadius:"50%",background:"#6ee7a8"}}/>
-                <span style={{font:"400 11px/1 'Martian Mono',monospace",letterSpacing:".12em",textTransform:"uppercase",color:"rgba(255,255,255,.5)"}}>One week on WhatsApp</span>
-              </div>
-              <div style={{display:"flex",flexDirection:"column",gap:12,maxWidth:520}}>
-                {[["in","Morning. The margin scan's done — 18 products clear £6+. Your £400 buys two strong lines to start.","TUE 07:41"],["out","can you just pick them","TUE 07:52"],["in","Done — kitchen and pet. Plan's in your deck, supplier email drafted. You just need to press send.","TUE 08:14"],["in","Still sitting in drafts. Want me to send it as it is, or shall we sharpen the first line together?","SUN 10:30"]].map((m,i)=>(
-                  <div key={i} style={m[0]==="in"?{alignSelf:"flex-start",maxWidth:"88%",background:"#252036",borderRadius:"3px 16px 16px 16px",padding:"15px 17px"}:{alignSelf:"flex-end",maxWidth:"80%",background:"#f4f3f1",color:"#16141c",borderRadius:"16px 16px 3px 16px",padding:"15px 17px"}}>
-                    <div style={{font:"400 15px/1.55 'Instrument Sans',sans-serif",color:m[0]==="in"?"#f3f1f7":"#16141c"}}>{m[1]}</div>
-                    <div style={{font:"400 9.5px/1 'Martian Mono',monospace",color:m[0]==="in"?"rgba(255,255,255,.35)":"#a9a2b3",marginTop:9}}>{m[2]}</div>
-                  </div>
-                ))}
-              </div>
-              <div style={{display:"flex",gap:8,marginTop:14}}>
-                <span style={{border:"1px solid rgba(255,255,255,.18)",borderRadius:999,padding:"9px 15px",font:"400 13.5px/1 'Instrument Sans',sans-serif",color:"rgba(255,255,255,.85)"}}>Send it</span>
-                <span style={{border:"1px solid rgba(255,255,255,.18)",borderRadius:999,padding:"9px 15px",font:"400 13.5px/1 'Instrument Sans',sans-serif",color:"rgba(255,255,255,.85)"}}>Sharpen it together</span>
-              </div>
-              <p style={{font:"400 13px/1.6 'Instrument Sans',sans-serif",color:"rgba(255,255,255,.4)",margin:"18px 0 0",maxWidth:"44em"}}>She reaches you where you already are, and every call stays yours.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* d. Seven days on */}
-      <div className="wrap" style={{paddingTop:72,paddingBottom:68}}>
-        <div style={{display:"flex",alignItems:"baseline",gap:18,marginBottom:34}}>
-          <span style={{font:"400 11px/1 'Martian Mono',monospace",letterSpacing:".12em",textTransform:"uppercase",color:"#6f6880"}}>Seven days on</span>
-          <span style={{flex:1,height:1,background:"#e2dfdb"}}/>
-          <span style={{font:"400 12.5px/1 'Instrument Sans',sans-serif",color:"#8b8496"}}>Week one is usually the week people give up</span>
-        </div>
-        <div className="r-seven" style={{display:"grid",gridTemplateColumns:".9fr 1.1fr",gap:56,alignItems:"start"}}>
-          <div>
-            <div className="r-two" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:1,background:"#e2dfdb",borderTop:"1px solid #e2dfdb",borderBottom:"1px solid #e2dfdb",marginBottom:26}}>
-              <div style={{background:"#f4f3f1",padding:"18px 16px 20px 0"}}><div style={{font:"400 9.5px/1 'Martian Mono',monospace",color:"#9a94a6",marginBottom:11}}>MONDAY</div><div style={{font:"400 17px/1.4 'Instrument Sans',sans-serif",color:"#6f6880"}}>An idea, £400, and no clue what to sell</div></div>
-              <div style={{background:"#f4f3f1",padding:"18px 0 20px 18px"}}><div style={{font:"400 9.5px/1 'Martian Mono',monospace",color:"#2f8f5b",marginBottom:11}}>SUNDAY</div><div style={{font:"400 17px/1.4 'Instrument Sans',sans-serif",color:"#26222e"}}>Two products chosen, order costed, first email sent</div></div>
-            </div>
-            <h2 className="r-h2" style={{font:"600 34px/1.1 'Sora',sans-serif",letterSpacing:"-.03em",margin:"0 0 12px",maxWidth:"20em"}}>A week that actually moves.</h2>
-            <p style={{font:"400 16px/1.6 'Instrument Sans',sans-serif",color:"#403a4e",maxWidth:"34em",margin:0}}>Not motivation. Four numbers you didn't have on Monday, and two hours of your own time to get them.</p>
-          </div>
-          <div style={{display:"flex",flexDirection:"column",borderTop:"1px solid #e2dfdb"}}>
-            {[["18","products checked for real margin, three ruled out"],["£7.40","net per unit on the line she'd start with"],["31","units to break even — a number, not a feeling"],["2 hrs","of your own time, across two evenings"]].map((s,i)=>(
-              <div key={i} style={{display:"flex",alignItems:"baseline",gap:20,padding:"20px 0",borderBottom:"1px solid #e2dfdb"}}><span style={{font:"600 34px/1 'Sora',sans-serif",letterSpacing:"-.035em",flex:"none",width:96}}>{s[0]}</span><span style={{font:"400 15.5px/1.5 'Instrument Sans',sans-serif",color:"#403a4e"}}>{s[1]}</span></div>
+        <div className="engine-front">
+          <div className="engine-front-top"><span>AIVEREE / YOUR WORKSPACE</span><span>LIVE</span></div>
+          <h2>What would you like<br/>to work on?</h2>
+          <p>Choose an engine. Start with what you need.</p>
+          <div className="engine-grid">
+            {ENGINES.map(e=>(
+              <button key={e.k} className="engine-tile" onClick={()=>onStart(null,e.intent)}>
+                <strong>{e.t}</strong><span>{e.d}</span>
+              </button>
             ))}
           </div>
+          <div className="engine-foot"><button className="text-link" onClick={()=>setIdeaGen(true)}>Not sure yet? Find a starting point.</button></div>
+          <p className="engine-note">A useful first step, in minutes.</p>
         </div>
+      </section>
+
+      {/* intro strip */}
+      <div className="intro-strip">
+        <p><strong>Make it clearer.</strong><span>Explore your idea and the questions that matter.</span></p>
+        <p><strong>Make it manageable.</strong><span>Turn a big goal into practical next steps.</span></p>
+        <p><strong>Make something useful.</strong><span>Begin a plan, an outline or a first draft.</span></p>
       </div>
 
-      {/* e. Who did what */}
-      <div className="wrap" style={{paddingBottom:72}}>
-        <div style={{display:"flex",alignItems:"baseline",gap:18,marginBottom:26}}>
-          <span style={{font:"400 11px/1 'Martian Mono',monospace",letterSpacing:".12em",textTransform:"uppercase",color:"#6f6880"}}>Who did what</span>
-          <span style={{flex:1,height:1,background:"#e2dfdb"}}/>
+      {/* platform */}
+      <section className="platform section" id="platform">
+        <div className="platform-copy">
+          <p className="eyebrow">The AIVEREE platform</p>
+          <h2>From a starting thought<br/><em>to work you can use.</em></h2>
+          <p>Bring something you want to move forward. AIVEREE helps you break it down, work through the details and turn a blank page into a useful first draft — real documents you can open and keep.</p>
+          <div style={{marginTop:28}}><button className="button cream" onClick={start}>Start with AIVEREE</button></div>
         </div>
-        <div className="r-two" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:40,alignItems:"start"}}>
-          <div>
-            <div style={{display:"flex",alignItems:"center",gap:9,marginBottom:16}}><span style={{width:16,height:16,borderRadius:"50%",background:"radial-gradient(circle at 32% 28%,#ddd6fe,#7c3aed 60%,#3b1180)"}}/><span style={{font:"500 14px/1 'Sora',sans-serif"}}>Aiveree</span><span style={{font:"400 10px/1 'Martian Mono',monospace",color:"#9a94a6",marginLeft:6}}>THE HOURS</span></div>
-            <div style={{borderTop:"1px solid #e2dfdb"}}>
-              {["Checked 18 products against live buy-box prices","Costed the £400 two ways and recommended the safer one","Wrote the supplier email in your voice","Read the VAT rules so you didn't have to"].map((t,i,a)=>(
-                <div key={i} style={{padding:"15px 0",borderBottom:i<a.length-1?"1px solid #e6e3df":"none",font:"400 15px/1.5 'Instrument Sans',sans-serif",color:"#2c2833"}}>{t}</div>
-              ))}
-            </div>
-          </div>
-          <div>
-            <div style={{display:"flex",alignItems:"center",gap:9,marginBottom:16}}><span style={{width:16,height:16,borderRadius:"50%",background:"#16141c"}}/><span style={{font:"500 14px/1 'Sora',sans-serif"}}>You</span><span style={{font:"400 10px/1 'Martian Mono',monospace",color:"#9a94a6",marginLeft:6}}>THE DECISIONS</span></div>
-            <div style={{borderTop:"1px solid #e2dfdb"}}>
-              {[["Said yes to the kitchen line","· 40 SEC"],["Pressed send","· 1 MIN"],["Made the call on business structure",""],["Decided how far to push before Christmas",""]].map((r,i,a)=>(
-                <div key={i} style={{padding:"15px 0",borderBottom:i<a.length-1?"1px solid #e6e3df":"none",font:"400 15px/1.5 'Instrument Sans',sans-serif",color:"#26222e"}}>{r[0]} {r[1]&&<span style={{font:"400 10px/1 'Martian Mono',monospace",color:"#9a94a6"}}>{r[1]}</span>}</div>
-              ))}
-            </div>
-          </div>
+        <div className="workspace">
+          <div className="ws-top"><span>AIVEREE / YOUR SPACE</span><span>EXAMPLE</span></div>
+          <h3 style={{fontSize:22,lineHeight:1.35,marginBottom:16}}>Launch a small independent business</h3>
+          <div className="ws-item"><div className="ws-icon">✓</div><div>Margin scan across 18 products<small>Done · every one clears £6+ net</small></div></div>
+          <div className="ws-item"><div className="ws-icon">✓</div><div>A costed first-buy plan<small>Done · 4 pages, break-even at 31 units</small></div></div>
+          <div className="ws-item"><div className="ws-icon">·</div><div>Supplier email, in your voice<small>Ready to review</small></div></div>
+          <div className="ws-foot"><span>Illustrative example</span><span>Real work you can keep</span></div>
         </div>
-        <div style={{font:"400 17px/1.6 'Instrument Sans',sans-serif",color:"#403a4e",marginTop:28,maxWidth:"40em"}}>She takes the hours. You keep the decisions — that's the deal, and it's why this works when you have two evenings a week.</div>
-      </div>
+      </section>
 
-      {/* f. Close */}
-      <div className="wrap" style={{paddingBottom:76}}>
-        <div style={{display:"flex",alignItems:"baseline",justifyContent:"space-between",marginBottom:30,gap:20,flexWrap:"wrap"}}>
-          <h2 className="r-h2" style={{font:"600 40px/1.06 'Sora',sans-serif",letterSpacing:"-.035em",margin:0,maxWidth:"22em"}}>And it gets sharper the longer you work together.</h2>
-          <button onClick={()=>onStart(null)} style={{font:"400 13.5px/1 'Instrument Sans',sans-serif",color:"#5b21b6",background:"none",border:"none"}}>See the deck →</button>
+      {/* club intro */}
+      <section className="section club-intro" id="club">
+        <div><p className="eyebrow">This is AIVEREE Club</p><h2>Your work starts here.<br/><em>Your community grows with it.</em></h2><p style={{marginTop:4}}><span className="coming">Community in development</span></p></div>
+        <div className="intro-text">
+          <p>Come to AIVEREE for what you want to work on. The club gives you people to exchange experience with as your ideas take shape.</p>
+          <p style={{marginTop:14,marginBottom:0}}>Share a draft, ask for a perspective or meet someone working towards a similar goal. Each person brings experience that can help someone else move forward.</p>
         </div>
-        <div className="r-quotes" style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:1,background:"#e2dfdb",borderTop:"1px solid #e2dfdb",borderBottom:"1px solid #e2dfdb"}}>
-          {[["WEEK ONE","“Tell me what you're trying to build.”","28px 28px 30px 0"],["WEEK FOUR","“Your £400 is fully working. Here's what profit buys next.”","28px 28px 30px"],["MONTH THREE","“You restock late every time term starts. Shall I order a week early?”","28px 0 30px 28px"]].map((q,i)=>(
-            <div key={i} style={{background:"#f4f3f1",padding:q[2]}}><div style={{font:"400 10.5px/1 'Martian Mono',monospace",letterSpacing:".1em",color:"#8b8496",marginBottom:14}}>{q[0]}</div><div style={{font:"400 20px/1.4 'Instrument Sans',sans-serif",color:"#26222e"}}>{q[1]}</div></div>
+      </section>
+
+      {/* three paths */}
+      <section className="three-paths section" style={{paddingTop:0}} aria-label="How the club fits together">
+        <article><span className="path-label">BEGIN</span><h3>Give your idea a start.</h3><p>Use the AIVEREE platform to explore an idea, organise the work and create something you can use.</p><button className="text-link" onClick={start} style={{marginTop:8}}>Start with AIVEREE</button></article>
+        <article><span className="path-label">BELONG</span><h3>Find your people.</h3><p>Shared working sessions, conversations and space to celebrate progress, however it looks for you.</p><a className="text-link" href="#together" onClick={e=>nav("together",e)} style={{marginTop:8,display:"inline-block"}}>Explore club life</a></article>
+        <article><span className="path-label">REPRESENT</span><h3>Wear what feels like you.</h3><p>Considered clothing, exclusively for AIVEREE Club members. Wear it for the style and the sense of belonging.</p><a className="text-link" href="#clothing" onClick={e=>nav("clothing",e)} style={{marginTop:8,display:"inline-block"}}>Explore the clothing</a></article>
+      </section>
+
+      {/* together */}
+      <section className="section together" id="together" style={{paddingTop:0}}>
+        <div className="section-heading"><div><p className="eyebrow">Better in good company</p><h2>Make space.<br/><em>Meet people. Move forward.</em></h2></div><p>Small moments of connection make the club. Here’s what we’re planning.</p></div>
+        <div className="club-life">
+          <div className="club-life-image"><img src="/aiv/community.webp" alt="A café conversation with notebooks, coffee and an open laptop" loading="lazy"/><span>IDEAS ARE WELCOME HERE.</span></div>
+          <div className="session-list">
+            <article><p className="eyebrow">A regular working session</p><h3>The working hour</h3><p>Bring one thing you want to move forward. Spend a focused hour alongside other members.</p></article>
+            <article><p className="eyebrow">A conversation that helps</p><h3>Coffee &amp; a next step</h3><p>Meet someone on a similar journey. Share a question, swap a perspective and leave with something to try.</p></article>
+            <article><p className="eyebrow">Progress worth sharing</p><h3>Show what’s taking shape</h3><p>A first draft, a new direction, a small launch. Share when you’re ready and learn from each other.</p></article>
+          </div>
+        </div>
+        <p className="footnote">Planned club activities. Sessions aren’t bookable yet.</p>
+      </section>
+
+      {/* clothing */}
+      <section className="section clothing" id="clothing">
+        <div className="section-heading"><div><p className="eyebrow">AIVEREE clothing</p><h2>Made for everyday life.<br/><em>Reserved for our members.</em></h2></div><div><p style={{color:"var(--muted)"}}>Quiet details. Relaxed silhouettes. Clothing with a place in your everyday.</p><p style={{marginTop:8}}><span className="coming">Collection in development</span></p></div></div>
+        <div className="looks-grid">
+          {[["The everyday hoodie","Soft neutrals","/aiv/coffee.webp"],["The active edit","Move and rest","/aiv/gym.webp"],["The city layer","Ecru & black","/aiv/city.webp"],["The work piece","Quiet focus","/aiv/work.webp"]].map((L,i)=>(
+            <div className="look-card" key={i}>
+              <div className="look-image"><img src={L[2]} alt={L[0]} loading="lazy"/></div>
+              <div className="look-top">{L[1].toUpperCase()}</div>
+              <div className="look-head"><h3>{L[0]}</h3></div>
+              <p className="small" style={{minHeight:0}}>Exclusive to members when the collection launches.</p>
+            </div>
           ))}
         </div>
-        <div className="r-close" style={{display:"flex",alignItems:"flex-end",justifyContent:"space-between",marginTop:64,gap:40}}>
-          <h2 className="r-h2big" style={{font:"600 56px/1.02 'Sora',sans-serif",letterSpacing:"-.04em",margin:0,maxWidth:"20em"}}>A goal without a plan is just a wish.</h2>
-          <div className="r-cta" style={{flex:"none",textAlign:"right"}}>
-            <button onClick={()=>onStart(null)} style={{background:"#5b21b6",color:"#fff",borderRadius:999,padding:"15px 28px",font:"500 15.5px/1 'Instrument Sans',sans-serif",border:"none",display:"inline-block"}}>Start with Aiveree</button>
-            <div style={{font:"400 12px/1 'Instrument Sans',sans-serif",color:"#8b8496",marginTop:12}}>Free · No card · Private by default</div>
-          </div>
+        <p className="footnote">Styling concepts. Final pieces, prices and availability to be confirmed before launch.</p>
+      </section>
+
+      {/* membership */}
+      <section className="membership section" id="membership">
+        <div className="membership-intro"><p className="eyebrow">Your place in AIVEREE</p><h2>Join for what’s next.<br/><em>Stay for what it becomes.</em></h2><p>Start with the AIVEREE platform and its engines. Club membership comes with it: people to learn from, experiences to share and members-only clothing.</p><p style={{marginTop:16}}><span className="coming">Membership &amp; pricing to be confirmed</span></p></div>
+        <div className="membership-grid">
+          <article className="member-card"><p className="eyebrow">Monthly subscription</p><h3>Your everyday membership.</h3><p>Start with the platform. Find your place in the club.</p><ul><li>AIVEREE platform and engine access</li><li>Club community and working sessions</li><li>Exclusive access to buy AIVEREE clothing</li><li>Member pricing on the collection</li></ul><button className="button full" onClick={start}>Start with AIVEREE</button></article>
+          <article className="member-card featured"><p className="eyebrow">Four-month subscription</p><h3>A commitment to your next chapter.</h3><p>Four months of AIVEREE, with a welcome piece to make it yours.</p><ul><li>All monthly membership benefits</li><li>Four months paid upfront</li><li>A welcome clothing item from the eligible collection</li><li>Choose your colour and size</li></ul><button className="button cream full" onClick={start}>Start with AIVEREE</button></article>
         </div>
-      </div>
+        <p className="membership-note">AIVEREE clothing will be exclusive to active Club members. The platform and engines are live today; the club, membership and clothing are in development.</p>
+      </section>
+
+      {/* faq */}
+      <section className="section faq">
+        <div><p className="eyebrow">Clear from the start</p><h2>A few things<br/><em>you might be wondering.</em></h2></div>
+        <div>
+          <details open><summary>What can I do on AIVEREE today?</summary><p>Choose an engine and start: develop an idea, find a direction, create something or get organised. AIVEREE helps you turn it into a plan and real work you can keep.</p></details>
+          <details><summary>Do I need a business idea to join?</summary><p>No. A creative project, a career change or a personal goal is a perfectly good starting point. You don’t need everything figured out.</p></details>
+          <details><summary>What is AIVEREE Club?</summary><p>The community growing alongside the platform: people pursuing ideas and goals, with members-only clothing to come. The club, membership and clothing are in development.</p></details>
+          <details><summary>Who will be able to buy AIVEREE clothing?</summary><p>The collection will be exclusive to active members. Everyone will be able to browse; buying will require membership. It isn’t on sale yet.</p></details>
+        </div>
+      </section>
+
+      {/* closing */}
+      <section className="closing"><p className="eyebrow">AIVEREE</p><h2>Something on your mind?<br/><em>Let’s give it a start.</em></h2><button className="button" onClick={start}>Start with AIVEREE</button></section>
+
+      {/* footer */}
+      <footer>
+        <div><a className="footer-brand" href="#" onClick={e=>{e.preventDefault();window.scrollTo({top:0,behavior:"smooth"});}}>AIVEREE</a><p>A place to begin. Room to become.</p></div>
+        <div className="footer-links"><a href="#engines" onClick={e=>nav("engines",e)}>Explore the engines</a><a href="#platform" onClick={e=>nav("platform",e)}>How it helps</a><a href="#club" onClick={e=>nav("club",e)}>The club</a><a href="#membership" onClick={e=>nav("membership",e)}>Membership</a></div>
+        <div className="footer-base"><span>© AIVEREE</span><span>The platform is live. Club, membership and clothing are in development.</span></div>
+      </footer>
     </div>
   );
 }
@@ -2336,7 +2430,7 @@ export default function App(){
       `}</style>
 
       {/* HEADER */}
-      {screen!=="auth"&&(
+      {screen!=="auth"&&screen!=="home"&&(
         <header style={{background:"rgba(253,253,253,0.95)",borderBottom:"1px solid #efefef",position:"sticky",top:0,zIndex:50,backdropFilter:"blur(20px)"}}>
           <div style={{display:"flex",alignItems:"center",height:54,padding:`0 ${mobile?14:36}px`,maxWidth:1200,margin:"0 auto"}}>
             <div onClick={()=>setScreen("home")} style={{display:"flex",alignItems:"center",gap:7,cursor:"pointer",flexShrink:0}}>
