@@ -2318,6 +2318,326 @@ function Projects({projects,onSelectProject,onNewProject,mobile}){
 }
 
 // ─── APP ──────────────────────────────────────────────────────────────────────
+// ─── AIVEREE COMMUNITY (Phase 2: real, login-gated members area) ──────────────
+const CLUB_CSS=`
+.club{--paper:#f7f5f0;--white:#fffefa;--ink:#26342d;--green:#263c32;--muted:#656e65;--line:#d5d9cf;--soft:#e7ebe2;--cream:#ebe7d9;background:var(--paper);color:var(--ink);min-height:100vh;font:15px/1.6 'DM Sans',Arial,sans-serif;}
+.club *{box-sizing:border-box;}
+.club .eyebrow{font-size:11px;letter-spacing:1.6px;font-weight:600;text-transform:uppercase;color:#6a7568;margin:0 0 10px;}
+.club h1{font:400 clamp(30px,3.4vw,46px)/1.12 Manrope,sans-serif;letter-spacing:-1.4px;margin:0 0 10px;}
+.club h2{font:400 26px/1.2 Manrope,sans-serif;letter-spacing:-.8px;margin:0 0 14px;}
+.club h3{font:500 20px/1.3 Manrope,sans-serif;letter-spacing:-.4px;margin:0 0 10px;}
+.club em{font-family:Georgia,serif;font-style:italic;color:#687962;}
+.club p{margin:0 0 12px;}
+.club a{color:inherit;}
+.club .muted{color:var(--muted);}
+.club .small{font-size:13px;color:var(--muted);line-height:1.6;}
+.club button{font:inherit;cursor:pointer;background:none;border:0;color:inherit;}
+.club .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border:1px solid var(--green);font-size:14px;font-weight:500;}
+.club .btn:hover{background:#526454;color:#fff;}
+.club .btn.dark{background:var(--green);color:var(--white);}
+.club .btn.light{border-color:#bcc7b6;}
+.club .btn.full{width:100%;}
+.club .tlink{border-bottom:1px solid currentColor;padding-bottom:3px;font-size:14px;}
+.club .shell{display:grid;grid-template-columns:260px 1fr;min-height:100vh;}
+.club .sidebar{border-right:1px solid var(--line);padding:26px 22px;position:sticky;top:0;height:100vh;overflow:auto;}
+.club .sidebar nav{display:flex;flex-direction:column;gap:2px;margin:14px 0;}
+.club .sidebar nav button{text-align:left;padding:11px 13px;font-size:14.5px;border-radius:2px;color:#3b453c;}
+.club .sidebar nav button.active{background:var(--green);color:var(--white);}
+.club .side-note{margin-top:22px;padding-top:20px;border-top:1px solid var(--line);}
+.club .side-note h4{font:500 16px Manrope,sans-serif;margin:8px 0;}
+.club .main{padding:40px 5% 80px;max-width:1040px;}
+.club .page-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:26px;flex-wrap:wrap;}
+.club .callout{background:var(--soft);padding:18px 20px;margin:0 0 22px;}
+.club .callout strong{font-weight:600;}
+.club .chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px;}
+.club .chip{border:1px solid #c7cfc1;padding:8px 13px;font-size:13px;}
+.club .chip.active{background:var(--green);color:#fff;border-color:var(--green);}
+.club .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.club .card{background:var(--white);border:1px solid var(--line);padding:22px;}
+.club .card .tag{display:inline-block;font-size:11px;letter-spacing:.6px;background:var(--soft);padding:3px 9px;margin-bottom:10px;}
+.club .card h3{font-size:19px;margin-bottom:8px;}
+.club .personline{display:flex;align-items:center;gap:11px;margin-bottom:12px;}
+.club .avatar{width:38px;height:38px;flex-shrink:0;border-radius:50%;background:#dfe4da;color:#485347;display:grid;place-items:center;font:600 13px Manrope,sans-serif;}
+.club .personline strong{display:block;font-weight:600;font-size:14px;}
+.club .personline small{color:var(--muted);font-size:12px;}
+.club .card-foot{display:flex;gap:16px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);}
+.club .card-foot button{font-size:13px;border-bottom:1px solid currentColor;padding-bottom:2px;}
+.club .welcome{background:var(--green);color:var(--paper);padding:34px;display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center;margin-bottom:26px;}
+.club .welcome img{width:100%;height:100%;object-fit:cover;min-height:180px;}
+.club .welcome h2{color:var(--white);}
+.club .welcome .btn{background:var(--white);border-color:var(--white);color:var(--green);}
+.club .actions{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px;}
+.club .action-card{text-align:left;border:1px solid var(--line);padding:18px;background:var(--white);}
+.club .action-card:hover{border-color:var(--green);}
+.club .action-card .sym{font:500 20px Manrope,sans-serif;color:#607456;}
+.club .action-card h3{font-size:17px;margin:8px 0 5px;}
+.club .member-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.club .search{width:100%;border:1px solid #aebba7;padding:12px 13px;margin-bottom:14px;background:transparent;}
+.club .label{display:block;font-size:11px;letter-spacing:1px;color:var(--muted);text-transform:uppercase;margin:14px 0 4px;}
+.club .empty{color:var(--muted);padding:26px;border:1px dashed var(--line);text-align:center;}
+.club .ov{position:fixed;inset:0;background:#10251dcc;backdrop-filter:blur(4px);z-index:1000;display:flex;align-items:flex-start;justify-content:center;padding:34px 16px;overflow:auto;}
+.club .modal{background:var(--paper);max-width:620px;width:100%;padding:34px;position:relative;}
+.club .modal .x{position:absolute;right:14px;top:12px;font-size:26px;width:34px;height:34px;}
+.club .modal label{display:block;margin:16px 0 6px;font-size:13px;}
+.club .modal input,.club .modal textarea,.club .modal select{width:100%;border:1px solid #aebba7;padding:11px 12px;background:transparent;font:inherit;}
+.club .modal textarea{min-height:90px;resize:vertical;}
+.club .modal .row{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;}
+.club .notice{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--green);color:var(--cream);padding:11px 18px;font-size:13px;z-index:1100;}
+.club .reply{background:var(--white);border:1px solid var(--line);padding:12px 14px;margin:8px 0;}
+.club .progress-list{list-style:none;padding:0;margin:0;}
+.club .progress-list li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;}
+@media(max-width:860px){
+  .club .shell{grid-template-columns:1fr;}
+  .club .sidebar{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:16px 5%;}
+  .club .sidebar nav{flex-direction:row;overflow:auto;gap:4px;}
+  .club .sidebar nav button{white-space:nowrap;}
+  .club .side-note,.club .sidebar .eyebrow{display:none;}
+  .club .main{padding:28px 5% 70px;}
+  .club .grid,.club .member-grid,.club .actions,.club .welcome{grid-template-columns:1fr;}
+}
+`;
+
+const CLUB_TABS=[["home","Your space"],["stories","Stories & small wins"],["ask","Ask the club"],["people","Coffee connections"],["sessions","The working hour"],["chapter","My next chapter"]];
+const CLUB_SESSIONS=[
+  {id:"hour",title:"The working hour",kind:"FOCUSED WORK · ONLINE",duration:"60 minutes",desc:"Bring one thing you want to move forward. Leave with a next step."},
+  {id:"coffee",title:"Coffee & a next step",kind:"SMALL GROUP · ONLINE",duration:"30 minutes",desc:"A friendly conversation around a question, challenge or new direction."},
+  {id:"share",title:"Show what’s taking shape",kind:"SHARING & FEEDBACK · ONLINE",duration:"45 minutes",desc:"Bring an unfinished idea or a small win. Listening is welcome too."},
+];
+const CLUB_FOCUS=["Starting something","New directions","Creative projects"];
+const cfetch=async(action,payload={})=>{try{const r=await apiFetch("/.netlify/functions/community",{action,...payload});return await r.json();}catch{return{error:"network"};}};
+
+function Community({user,mobile,onExit}){
+  const[tab,setTab]=useState("home");
+  const[profile,setProfile]=useState(null);
+  const[posts,setPosts]=useState([]);
+  const[people,setPeople]=useState([]);
+  const[saves,setSaves]=useState([]);
+  const[conns,setConns]=useState({incoming:[],outgoing:[]});
+  const[filter,setFilter]=useState("All");
+  const[search,setSearch]=useState("");
+  const[modal,setModal]=useState(null);
+  const[notice,setNotice]=useState("");
+  const[busy,setBusy]=useState(false);
+  const toast=(t)=>{setNotice(t);setTimeout(()=>setNotice(""),3500);};
+
+  useEffect(()=>{setFilter("All");load();},[tab]);// eslint-disable-line
+  async function load(){
+    if(tab==="home"){const p=await cfetch("profile_get");setProfile(p.profile||null);const s=await cfetch("posts_list",{post_type:"story"});setPosts(s.posts||[]);}
+    else if(tab==="stories"){const s=await cfetch("posts_list",{post_type:"story",category:filter});setPosts(s.posts||[]);const sv=await cfetch("saves_list");setSaves(sv.saves||[]);}
+    else if(tab==="ask"){const s=await cfetch("posts_list",{post_type:"ask",category:filter});setPosts(s.posts||[]);}
+    else if(tab==="people"){const r=await cfetch("people_list",{focus:filter,q:search});setPeople(r.people||[]);const c=await cfetch("connection_list");setConns(c);}
+    else if(tab==="chapter"){const p=await cfetch("profile_get");setProfile(p.profile||null);const sv=await cfetch("saves_list");setSaves(sv.saves||[]);const c=await cfetch("connection_list");setConns(c);}
+    else if(tab==="sessions"){const sv=await cfetch("saves_list");setSaves(sv.saves||[]);}
+  }
+  const reFilter=async(f)=>{setFilter(f);if(tab==="stories"||tab==="ask"){const s=await cfetch("posts_list",{post_type:tab==="ask"?"ask":"story",category:f});setPosts(s.posts||[]);}if(tab==="people"){const r=await cfetch("people_list",{focus:f,q:search});setPeople(r.people||[]);}};
+
+  const saveToggle=async(id,kind)=>{const r=await cfetch("save_toggle",{item_id:id,kind});const sv=await cfetch("saves_list");setSaves(sv.saves||[]);toast(r.saved?"Saved for later.":"Removed from saved.");};
+  const avatar=(n)=>(<span className="avatar">{(n||"?").slice(0,2).toUpperCase()}</span>);
+
+  // ── modals ──
+  const openCompose=(type)=>setModal({type:"compose",post_type:type,form:{}});
+  const openPost=async(id)=>{const r=await cfetch("post_get",{id});if(r.post)setModal({type:"post",post:r.post,replies:r.replies||[],is_mine:r.is_mine});};
+  const openPerson=(p)=>setModal({type:"person",person:p});
+  const openProfile=()=>setModal({type:"profile",form:{...(profile||{})}});
+
+  async function submitCompose(f,post_type){
+    if(!f.title||!f.body){toast("Add a title and a little detail.");return;}
+    setBusy(true);await cfetch("post_create",{post_type,category:f.category,title:f.title,body:f.body,lesson:f.lesson,next_step:f.next_step,need:f.need});setBusy(false);
+    setModal(null);setTab(post_type==="ask"?"ask":"stories");toast("Shared with the club.");const s=await cfetch("posts_list",{post_type});setPosts(s.posts||[]);
+  }
+  async function submitProfile(f){setBusy(true);const r=await cfetch("profile_save",f);setBusy(false);setProfile(r.profile||f);setModal(null);toast("Your introduction is saved.");}
+  async function submitReply(post_id,text){if(!text.trim())return;await cfetch("reply_create",{post_id,body:text});const r=await cfetch("post_get",{id:post_id});setModal({type:"post",post:r.post,replies:r.replies||[],is_mine:r.is_mine});toast("Reply added.");}
+  async function submitConnect(to_user,message,format){setBusy(true);await cfetch("connection_request",{to_user,message,format});setBusy(false);setModal({type:"connected"});}
+  async function respond(id,decision){await cfetch("connection_respond",{id,decision});const c=await cfetch("connection_list");setConns(c);toast(decision==="accepted"?"Introduction accepted.":"Introduction declined.");}
+  async function submitReport(post_id,reason,detail){await cfetch("report_create",{post_id,reason,detail});setModal({type:"reported"});}
+
+  const PostCard=({p})=>(
+    <article className="card">
+      <div className="personline">{avatar(p.author_name)}<div><strong>{p.author_name||"A member"}</strong><small>{p.author_focus||"Member"}</small></div></div>
+      {p.category&&<span className="tag">{p.category}</span>}
+      <h3>{p.title}</h3>
+      <p className="muted">{(p.body||"").slice(0,190)}{(p.body||"").length>190?"…":""}</p>
+      <div className="card-foot">
+        <button onClick={()=>openPost(p.id)}>{p.type==="ask"?"Offer a perspective":"Read the story"}</button>
+        <button onClick={()=>saveToggle(p.id,"post")}>{saves.includes(p.id)?"Saved":"Save for later"}</button>
+      </div>
+    </article>
+  );
+
+  return(
+    <div className="club">
+      <style>{CLUB_CSS}</style>
+      {notice&&<div className="notice">{notice}</div>}
+      <div className="shell">
+        <aside className="sidebar">
+          <p className="eyebrow">Your place in the club</p>
+          <nav>{CLUB_TABS.map(([id,label])=>(<button key={id} className={tab===id?"active":""} onClick={()=>setTab(id)}>{label}</button>))}</nav>
+          <div className="side-note">
+            <span style={{color:"#607456"}}>✧</span>
+            <h4>You belong while you’re figuring it out.</h4>
+            <p className="small">Share a little. Listen first. Take this at your pace.</p>
+            <button className="tlink" style={{fontSize:13}} onClick={()=>setModal({type:"guidelines"})}>Our club agreement</button>
+          </div>
+          <div style={{marginTop:18}}><button className="tlink" style={{fontSize:13}} onClick={()=>setModal({type:"privacy"})}>Privacy &amp; your data</button></div>
+          {onExit&&<div style={{marginTop:14}}><button className="tlink" style={{fontSize:13}} onClick={onExit}>← Back to AIVEREE</button></div>}
+        </aside>
+
+        <main className="main">
+          {/* HOME */}
+          {tab==="home"&&(<>
+            <p className="eyebrow">Your space</p>
+            <h1>Your next chapter<br/>has <em>company.</em></h1>
+            <p className="muted" style={{marginBottom:24}}>A little support. A useful conversation. One step forward.</p>
+            <div className="welcome">
+              <div>
+                <p className="eyebrow" style={{color:"#b9c7b1"}}>A place to begin</p>
+                <h2>{profile?`Good to have you here, ${profile.name}.`:"You don’t need it all figured out."}</h2>
+                <p style={{color:"#d0d9cc"}}>{profile?profile.working_towards:"Tell the club what you’re working towards, what would help, and what you can offer. A few honest words are enough."}</p>
+                <button className="btn" onClick={openProfile}>{profile?"Edit my introduction":"Introduce yourself"}</button>
+              </div>
+              <img src="/aiv/community.webp" alt="Members sharing ideas"/>
+            </div>
+            <div className="actions">
+              <button className="action-card" onClick={()=>openCompose("ask")}><span className="sym">?</span><h3>A fresh perspective</h3><p className="small">Ask a question. Let someone help.</p></button>
+              <button className="action-card" onClick={()=>setTab("people")}><span className="sym">✧</span><h3>A useful connection</h3><p className="small">Find shared interests and experience.</p></button>
+              <button className="action-card" onClick={()=>openCompose("story")}><span className="sym">+</span><h3>A moment worth sharing</h3><p className="small">A small win, a lesson or a first step.</p></button>
+            </div>
+            <h2>Stories from the journey</h2>
+            <div className="grid">{posts.length?posts.slice(0,2).map(p=><PostCard key={p.id} p={p}/>):<div className="empty">Be the first to share a story. Tap “A moment worth sharing”.</div>}</div>
+          </>)}
+
+          {/* STORIES / ASK */}
+          {(tab==="stories"||tab==="ask")&&(()=>{const story=tab==="stories";const cats=story?["All","Small wins","Honest lessons","Work in progress","Saved"]:["All","Feedback","Experience","A thinking partner"];
+            let list=posts;if(filter==="Saved")list=posts.filter(p=>saves.includes(p.id));
+            return(<>
+              <div className="page-top"><div><p className="eyebrow">{story?"Stories & small wins":"Ask the club"}</p><h1>{story?<>Every step has<br/><em>a story.</em></>:<>A question is<br/><em>a good beginning.</em></>}</h1></div><button className="btn dark" onClick={()=>openCompose(story?"story":"ask")}>{story?"Share your story":"Ask for support"}</button></div>
+              <div className="callout"><strong>{story?"The unfinished parts belong here too.":"Make it easy for someone to help."}</strong><p className="small" style={{margin:"6px 0 0"}}>{story?"No perfect results required. A lesson from something that didn’t work can help someone else.":"Give a little context, ask one clear question, and say whether you want feedback, experience or a thinking partner."}</p></div>
+              <div className="chips">{cats.map(c=><button key={c} className={`chip ${filter===c?"active":""}`} onClick={()=>reFilter(c)}>{c}</button>)}</div>
+              <div className="grid">{list.length?list.map(p=><PostCard key={p.id} p={p}/>):<div className="empty">Nothing here yet. Try another filter or share something of your own.</div>}</div>
+            </>);})()}
+
+          {/* PEOPLE */}
+          {tab==="people"&&(<>
+            <p className="eyebrow">Coffee connections</p><h1>Good company.<br/><em>Shared possibilities.</em></h1>
+            <div className="callout"><strong>A conversation starts with two yeses.</strong><p className="small" style={{margin:"6px 0 0"}}>Explore a profile, write a short introduction and let the other person choose whether to connect. Contact details stay private.</p></div>
+            {conns.incoming.filter(c=>c.status==="requested").length>0&&(
+              <div style={{marginBottom:18}}><p className="eyebrow">Someone would like to connect</p>
+                {conns.incoming.filter(c=>c.status==="requested").map(c=>(
+                  <div key={c.id} className="card" style={{marginBottom:10}}><strong>{c.from_name||"A member"}</strong><p className="small" style={{margin:"6px 0 10px"}}>{c.message}</p><div className="row" style={{marginTop:0}}><button className="btn dark" onClick={()=>respond(c.id,"accepted")}>Accept</button><button className="btn light" onClick={()=>respond(c.id,"declined")}>Not now</button></div></div>
+                ))}
+              </div>)}
+            <input className="search" placeholder="Try photography, planning or writing" value={search} onChange={e=>setSearch(e.target.value)} onKeyDown={e=>{if(e.key==="Enter")reFilter(filter);}}/>
+            <div className="chips">{["All",...CLUB_FOCUS].map(c=><button key={c} className={`chip ${filter===c?"active":""}`} onClick={()=>reFilter(c)}>{c}</button>)}</div>
+            <div className="member-grid">{people.length?people.map(p=>(
+              <article key={p.person_id} className="card">{avatar(p.name)}<h3 style={{marginTop:10}}>{p.name}</h3><p className="small">{p.focus||"Member"}</p><span className="label">Working towards</span><p className="muted" style={{margin:"0 0 8px"}}>{p.working_towards}</p>{p.offer&&<><span className="label">Can offer</span><p className="muted" style={{margin:0}}>{p.offer}</p></>}<div style={{marginTop:12}}><button className="btn light" onClick={()=>openPerson(p)}>Meet {p.name}</button></div></article>
+            )):<div className="empty">No members to show yet. As people introduce themselves, they’ll appear here.</div>}</div>
+          </>)}
+
+          {/* SESSIONS */}
+          {tab==="sessions"&&(<>
+            <p className="eyebrow">The working hour</p><h1>Make space.<br/><em>Move forward together.</em></h1>
+            <p className="muted" style={{marginBottom:20}}>Small, welcoming sessions for focused work, fresh perspectives and honest progress. Dates to be announced.</p>
+            {CLUB_SESSIONS.map(s=>(
+              <div key={s.id} className="card" style={{marginBottom:12}}><p className="eyebrow">{s.kind} · {s.duration}</p><h3>{s.title}</h3><p className="muted">{s.desc}</p><button className="btn light" onClick={()=>saveToggle(s.id,"session")}>{saves.includes(s.id)?"Saved to my preview":"Save my interest"}</button></div>
+            ))}
+            <p className="small">Saving records your interest; it doesn’t reserve a place. Cameras and sharing will be optional.</p>
+          </>)}
+
+          {/* CHAPTER */}
+          {tab==="chapter"&&(<>
+            <div className="page-top"><div><p className="eyebrow">My next chapter</p><h1>Your journey.<br/><em>Your pace.</em></h1></div><button className="btn" onClick={openProfile}>{profile?"Edit introduction":"Write an introduction"}</button></div>
+            <div className="grid">
+              <article className="card"><p className="eyebrow">{profile?"Your introduction":"Start where you are"}</p><h2>{profile?profile.name:"A few words are enough."}</h2>{profile?(<>
+                <span className="label">Working towards</span><p className="muted">{profile.working_towards||"—"}</p>
+                <span className="label">Could use help with</span><p className="muted">{profile.need||"Still figuring this out."}</p>
+                <span className="label">Can offer</span><p className="muted">{profile.offer||"A fresh perspective and a willingness to listen."}</p>
+                <span className="tag">{profile.visibility==="private"?"Only me":"Members only"}</span>
+              </>):<p className="muted">You can listen and explore before introducing yourself. There’s no deadline for joining in.</p>}</article>
+              <div>
+                <article className="card" style={{marginBottom:16}}><h3>Your introductions</h3><p className="small">{conns.outgoing.length} sent · {conns.incoming.length} received</p>{conns.outgoing.slice(0,4).map(c=>(<p key={c.id} className="small" style={{margin:"6px 0 0"}}>To a member · <span className="muted">{c.status}</span></p>))}</article>
+                <article className="card"><h3>Saved places</h3><p className="small">{saves.length} saved stories, requests or sessions.</p><button className="tlink" style={{fontSize:13,marginTop:8}} onClick={()=>setTab("stories")}>Browse stories</button></article>
+              </div>
+            </div>
+          </>)}
+        </main>
+      </div>
+
+      {/* ── MODALS ── */}
+      {modal&&(
+        <div className="ov" onClick={()=>setModal(null)}>
+          <div className="modal" onClick={e=>e.stopPropagation()}>
+            <button className="x" onClick={()=>setModal(null)}>×</button>
+
+            {modal.type==="compose"&&(()=>{const story=modal.post_type==="story";const f=modal.form;const set=(k,v)=>setModal(m=>({...m,form:{...m.form,[k]:v}}));return(<>
+              <h2>{story?"Your story starts here.":"What would help you move forward?"}</h2>
+              <p className="small">{story?"A small win, an honest lesson or something still taking shape.":"A little context and one clear question give people a way to help."}</p>
+              <label>{story?"What are you sharing?":"What kind of support?"}</label>
+              <select value={f.category||""} onChange={e=>set("category",e.target.value)}>{(story?["Small wins","Honest lessons","Work in progress"]:["Feedback","Experience","A thinking partner"]).map(c=><option key={c}>{c}</option>)}</select>
+              <label>{story?"Give your story a title":"Your question"}</label><input value={f.title||""} onChange={e=>set("title",e.target.value)}/>
+              <label>{story?"What happened? What did you try?":"A little context"}</label><textarea value={f.body||""} onChange={e=>set("body",e.target.value)}/>
+              {story&&(<><label>What did you learn? (optional)</label><textarea value={f.lesson||""} onChange={e=>set("lesson",e.target.value)}/><label>Your next step (optional)</label><input value={f.next_step||""} onChange={e=>set("next_step",e.target.value)}/></>)}
+              <label>What would help from the club? (optional)</label><input value={f.need||""} onChange={e=>set("need",e.target.value)}/>
+              <p className="small" style={{marginTop:12}}>Shared with signed-in members. Be kind and specific.</p>
+              <div className="row"><button className="btn dark" disabled={busy} onClick={()=>submitCompose(f,modal.post_type)}>{busy?"Sharing…":`Share my ${story?"story":"question"}`}</button></div>
+            </>);})()}
+
+            {modal.type==="post"&&(()=>{const p=modal.post;return(<>
+              <div className="personline" style={{marginTop:10}}>{avatar(p.author_name)}<div><strong>{p.author_name}</strong><small>{p.author_focus||"Member"}</small></div></div>
+              <h2>{p.title}</h2><p>{p.body}</p>
+              {p.lesson&&<><h3>What I learned</h3><p className="muted">{p.lesson}</p></>}
+              {p.next_step&&<><h3>My next step</h3><p className="muted">{p.next_step}</p></>}
+              {p.need&&<><h3>What would help</h3><p className="muted">{p.need}</p></>}
+              <div className="card-foot" style={{borderTop:0,paddingTop:0}}><button onClick={()=>saveToggle(p.id,"post")}>{saves.includes(p.id)?"Remove from saved":"Save for later"}</button><button onClick={()=>setModal({type:"report",post_id:p.id})}>Report a concern</button></div>
+              <h3 style={{marginTop:24}}>Offer a perspective</h3><p className="small">Be kind and specific. Share experience without assuming it fits everyone.</p>
+              {modal.replies.map((r,i)=>(<div key={i} className="reply"><strong style={{fontSize:13}}>{r.author_name}</strong><p className="small" style={{margin:"5px 0 0",color:"var(--ink)"}}>{r.body}</p></div>))}
+              <ReplyBox onSend={t=>submitReply(p.id,t)}/>
+            </>);})()}
+
+            {modal.type==="person"&&(()=>{const p=modal.person;return(<>
+              <p className="eyebrow" style={{marginTop:8}}>A member · {p.focus||""}</p><h2>{p.name}</h2>
+              <span className="label">Working towards</span><p className="muted">{p.working_towards}</p>
+              {p.offer&&<><span className="label">Can offer</span><p className="muted">{p.offer}</p></>}
+              {p.need&&<><span className="label">Could use help with</span><p className="muted">{p.need}</p></>}
+              <div className="callout" style={{marginTop:18}}><strong>A possible conversation</strong><p className="small" style={{margin:"6px 0 0"}}>Share what interested you and one question you’d enjoy exploring together. They choose whether to accept before anything opens.</p></div>
+              <ConnectBox onSend={(m,fmt)=>submitConnect(p.person_id,m,fmt)} busy={busy}/>
+            </>);})()}
+
+            {modal.type==="connected"&&(<><h2>A thoughtful beginning.</h2><p>Your introduction has been sent. The other member chooses whether to accept before a conversation opens. They can decline or report unwanted contact.</p><div className="row"><button className="btn dark" onClick={()=>setModal(null)}>Done</button></div></>)}
+
+            {modal.type==="profile"&&(()=>{const f=modal.form;const set=(k,v)=>setModal(m=>({...m,form:{...m.form,[k]:v}}));return(<>
+              <h2>My next chapter</h2><p className="small">Introduce yourself in your own words. You can change this any time.</p>
+              <label>First name or display name</label><input value={f.name||""} onChange={e=>set("name",e.target.value)}/>
+              <label>Your focus</label><select value={f.focus||CLUB_FOCUS[0]} onChange={e=>set("focus",e.target.value)}>{CLUB_FOCUS.map(c=><option key={c}>{c}</option>)}</select>
+              <label>I’m working towards…</label><textarea value={f.working_towards||""} onChange={e=>set("working_towards",e.target.value)}/>
+              <label>I could use help with… (optional)</label><textarea value={f.need||""} onChange={e=>set("need",e.target.value)}/>
+              <label>Something I can offer… (optional)</label><textarea value={f.offer||""} onChange={e=>set("offer",e.target.value)}/>
+              <label>Profile visibility</label><select value={f.visibility||"members"} onChange={e=>set("visibility",e.target.value)}><option value="members">Members only</option><option value="private">Only me</option></select>
+              <p className="small" style={{marginTop:10}}>“Only me” keeps you out of the member directory. You can still read and post.</p>
+              <div className="row"><button className="btn dark" disabled={busy||!f.name||!f.working_towards} onClick={()=>submitProfile(f)}>{busy?"Saving…":"Save my introduction"}</button></div>
+            </>);})()}
+
+            {modal.type==="report"&&(()=>{let reason="Unkind or inappropriate behaviour";let detail="";return(<>
+              <h2>Raise a concern</h2><p className="small">A member of the team would review this privately. Reports don’t appear on the story.</p>
+              <label>Reason</label><select defaultValue={reason} onChange={e=>reason=e.target.value}>{["Unkind or inappropriate behaviour","Unwanted promotion","Privacy concern","Something else"].map(r=><option key={r}>{r}</option>)}</select>
+              <label>Anything to add? (optional)</label><textarea onChange={e=>detail=e.target.value}/>
+              <div className="row"><button className="btn dark" onClick={()=>submitReport(modal.post_id,reason,detail)}>Send report</button></div>
+            </>);})()}
+
+            {modal.type==="reported"&&(<><h2>Thank you.</h2><p>Your report has been logged for review. We take care of the community together.</p><div className="row"><button className="btn dark" onClick={()=>setModal(null)}>Close</button></div></>)}
+
+            {modal.type==="guidelines"&&(<><h2>Look after each other.</h2><p>This is the kind of club we want to build together.</p><ul className="small" style={{lineHeight:1.9}}><li>Be welcoming. People arrive with different goals and confidence.</li><li>Offer useful, specific feedback. Ask before giving advice.</li><li>Share your own experience. Avoid claims you can’t support.</li><li>Respect privacy. Don’t copy someone’s story elsewhere without permission.</li><li>No unsolicited sales pitches, harassment or pressure to connect.</li><li>Report anything that doesn’t sit right. We review every report.</li></ul></>)}
+
+            {modal.type==="privacy"&&(<><h2>Your space. Your choice.</h2><p className="small">Your introduction, posts, replies and saved items are stored in your AIVEREE account. Members-only posts are visible to signed-in members. “Only me” profiles stay out of the member directory.</p><ul className="small" style={{lineHeight:1.9}}><li>Introductions are accepted by both people before a conversation opens.</li><li>You can edit your introduction any time.</li><li>Reports go to the team for review; moderation and blocking will expand as the club grows.</li></ul></>)}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function ReplyBox({onSend}){const[t,setT]=useState("");return(<div style={{marginTop:12}}><textarea value={t} onChange={e=>setT(e.target.value)} placeholder="Your response" style={{width:"100%",border:"1px solid #aebba7",padding:"11px 12px",minHeight:70,background:"transparent",font:"inherit"}}/><div style={{marginTop:8}}><button className="btn dark" onClick={()=>{if(t.trim()){onSend(t);setT("");}}}>Add reply</button></div></div>);}
+function ConnectBox({onSend,busy}){const[m,setM]=useState("");const[fmt,setFmt]=useState("A short online coffee");return(<div style={{marginTop:16}}><label style={{display:"block",margin:"0 0 6px",fontSize:13}}>What would you like to connect about?</label><textarea value={m} onChange={e=>setM(e.target.value)} style={{width:"100%",border:"1px solid #aebba7",padding:"11px 12px",minHeight:80,background:"transparent",font:"inherit"}}/><label style={{display:"block",margin:"14px 0 6px",fontSize:13}}>Preferred format</label><select value={fmt} onChange={e=>setFmt(e.target.value)} style={{width:"100%",border:"1px solid #aebba7",padding:"11px 12px",background:"transparent",font:"inherit"}}><option>A short online coffee</option><option>A written conversation</option></select><div style={{marginTop:16}}><button className="btn dark" disabled={busy||!m.trim()} onClick={()=>onSend(m,fmt)}>Send introduction</button></div></div>);}
+
 export default function App(){
   const mobile=useIsMobile();
   const[screen,setScreen]=useState("home");
@@ -2443,6 +2763,7 @@ export default function App(){
                 <button onClick={()=>setScreen("projects")} style={{background:"none",border:"none",color:screen==="projects"?"#000":"#999",fontSize:13,fontWeight:screen==="projects"?500:300,cursor:"pointer",padding:"5px 10px",fontFamily:"Inter,sans-serif"}}>Workspaces</button>
                 <button onClick={()=>setScreen("build")} style={{background:"none",border:"none",color:screen==="build"?"#000":"#999",fontSize:13,fontWeight:screen==="build"?500:300,cursor:"pointer",padding:"5px 10px",fontFamily:"Inter,sans-serif"}}>Build</button>
                 <button onClick={()=>setScreen("act")} style={{background:"none",border:"none",color:screen==="act"?"#000":"#999",fontSize:13,fontWeight:screen==="act"?500:300,cursor:"pointer",padding:"5px 10px",fontFamily:"Inter,sans-serif"}}>Act</button>
+                <button onClick={()=>setScreen("club")} style={{background:"none",border:"none",color:screen==="club"?"#000":"#999",fontSize:13,fontWeight:screen==="club"?500:300,cursor:"pointer",padding:"5px 10px",fontFamily:"Inter,sans-serif"}}>Club</button>
                 <button onClick={()=>setScreen("memory")} style={{background:"none",border:"none",color:screen==="memory"?"#000":"#999",fontSize:13,fontWeight:screen==="memory"?500:300,cursor:"pointer",padding:"5px 10px",fontFamily:"Inter,sans-serif"}}>Memory</button>
               </nav>
             )}
@@ -2467,6 +2788,7 @@ export default function App(){
       {screen==="projects"&&<Projects projects={projects} onSelectProject={handleSelectProject} onNewProject={handleNewProject} mobile={mobile}/>}
       {screen==="build"&&user&&<BuildStudio user={user} credits={credits} onCreditUsed={nc=>setCredits(nc)} mobile={mobile}/>}
       {screen==="act"&&user&&<AgentConsole user={user} credits={credits} onCreditUsed={nc=>setCredits(nc)} mobile={mobile} prefill={actPrefill} onPrefillUsed={()=>setActPrefill("")}/>}
+      {screen==="club"&&user&&<Community user={user} mobile={mobile} onExit={()=>setScreen("dashboard")}/>}
       {screen==="memory"&&user&&<MemoryCentre mobile={mobile}/>}
     </div>
   );
